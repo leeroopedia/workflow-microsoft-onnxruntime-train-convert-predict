@@ -1,0 +1,36 @@
+# Default configuration for Train-Convert-Predict workflow
+
+# --- Data ---
+data:
+  dataset: "iris"            # Dataset to use: "iris" or "custom"
+  test_size: 0.25            # Fraction of data reserved for testing
+  random_state: 42           # Random seed for reproducibility
+
+# --- Model ---
+model:
+  type: "logistic_regression"  # "logistic_regression" or "random_forest"
+  # LogisticRegression parameters
+  logistic_regression:
+    max_iter: 200
+    solver: "lbfgs"
+    multi_class: "auto"
+  # RandomForestClassifier parameters
+  random_forest:
+    n_estimators: 10
+    max_depth: null
+    random_state: 42
+
+# --- Conversion ---
+conversion:
+  target_opset: null         # ONNX opset version (null = default)
+  output_path: "outputs"     # Directory to save ONNX models
+  model_filename: "model.onnx"
+
+# --- Validation ---
+validation:
+  tolerance: 1.0e-6          # Numerical tolerance for prediction comparison
+
+# --- Inference ---
+inference:
+  providers: null             # Execution providers (null = auto-detect)
+  # Example: ["CUDAExecutionProvider", "CPUExecutionProvider"]
